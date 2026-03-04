@@ -30,11 +30,6 @@ const products = [
     { id: 3, name: 'Keyboard', price: 79.99 },
   ];
 
-app.get('/api/products', (request, response) => {
-
-  response.status(200).json(products);
-});
-
 app.get('/api/users/:id', (request, response) => {
     const parsedUser = parseInt(request.params.id); 
     if (isNaN(parsedUser)) {
@@ -60,3 +55,14 @@ app.get('/api/products/:id', (request, response) => {
   }
   response.status(200).json(findProduct);
 }); 
+
+app.get('/api/products', (request, response) => {
+  const { name } = request.query;
+  if (name) {
+    const filteredProducts = products.filter(product =>
+      product.name.toLowerCase().includes(name.toLowerCase())
+    );
+    return response.status(200).json(filteredProducts);
+  } 
+  response.status(200).json(products);
+});
